@@ -1,0 +1,319 @@
+/* --- Khởi tạo và Thiết lập font toàn trang --- */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: "Times New Roman", Times, serif; /* Yêu cầu phông chữ */
+    background-color: #f0f4f8; /* Màu nền xám xanh sang trọng, dịu mắt */
+    color: #2d3748;
+    line-height: 1.6;
+}
+
+.container {
+    width: 90%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px 0;
+}
+
+/* --- Thanh điều hướng (Header) --- */
+.site-header {
+    background-color: #ffffff;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+/* Sử dụng kiểu hiển thị dạng bảng/khối để tương thích cực kỳ ổn định */
+.header-flex {
+    display: block;
+    overflow: hidden;
+    padding: 15px 0;
+}
+
+.logo {
+    float: left;
+}
+
+.logo h1 {
+    font-size: 24px;
+    color: #1a202c;
+}
+
+.logo h1 span {
+    color: #3182ce; /* Điểm nhấn màu xanh công nghệ */
+}
+
+.main-nav {
+    float: right;
+    margin-top: 5px;
+}
+
+.main-nav a {
+    text-decoration: none;
+    color: #4a5568;
+    font-size: 16px;
+    font-weight: bold;
+    margin-left: 20px;
+    padding: 5px 10px;
+    transition: all 0.3s ease;
+}
+
+.main-nav a:hover, .main-nav a.active {
+    color: #3182ce;
+    border-bottom: 2px solid #3182ce;
+}
+
+/* --- Hero Banner Section --- */
+.hero-section {
+    background: linear-gradient(135deg, #1a202c 0%, #2d3748 100%);
+    color: #ffffff;
+    text-align: center;
+    padding: 60px 20px;
+    margin-bottom: 40px;
+}
+
+.hero-content h2 {
+    font-size: 32px;
+    margin-bottom: 15px;
+    letter-spacing: 1px;
+}
+
+.hero-content p {
+    font-size: 18px;
+    color: #cbd5e0;
+    max-width: 600px;
+    margin: 0 auto 25px auto;
+}
+
+.btn-primary {
+    display: inline-block;
+    background-color: #3182ce;
+    color: #ffffff;
+    text-decoration: none;
+    padding: 12px 24px;
+    font-weight: bold;
+    border-radius: 25px;
+    transition: background 0.3s ease;
+}
+
+.btn-primary:hover {
+    background-color: #2b6cb0;
+}
+
+/* --- Grid Danh sách điện thoại --- */
+.section-title {
+    text-align: center;
+    font-size: 28px;
+    margin-bottom: 30px;
+    position: relative;
+    padding-bottom: 10px;
+    color: #1a202c;
+}
+
+.section-title::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 60px;
+    height: 3px;
+    background-color: #3182ce;
+}
+
+/* Thiết kế layout hiển thị cột dạng khối chạy mượt trên mọi thiết bị */
+.phone-grid {
+    overflow: hidden;
+    margin: 0 -15px;
+}
+
+.phone-card {
+    background-color: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+    margin: 15px;
+    position: relative;
+    overflow: hidden;
+    padding: 25px;
+    border-top: 4px solid #3182ce;
+    /* Chia 3 cột trên PC và tự nhảy dòng trên điện thoại */
+    float: left;
+    width: calc(33.333% - 30px);
+}
+
+/* Responsive cơ bản bằng float */
+@media (max-width: 900px) {
+    .phone-card {
+        width: calc(50% - 30px);
+    }
+}
+@media (max-width: 600px) {
+    .phone-card {
+        width: calc(100% - 30px);
+    }
+    .logo, .main-nav {
+        float: none;
+        text-align: center;
+        display: block;
+        margin: 10px 0;
+    }
+}
+
+.phone-badge {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    background-color: #e53e3e;
+    color: white;
+    font-size: 11px;
+    padding: 4px 8px;
+    border-radius: 4px;
+    font-weight: bold;
+    text-transform: uppercase;
+}
+
+.phone-badge.special { background-color: #319795; }
+.phone-badge.new { background-color: #d69e2e; }
+
+.phone-info h3 {
+    font-size: 22px;
+    margin-bottom: 5px;
+    color: #1a202c;
+}
+
+.tagline {
+    font-style: italic;
+    color: #718096;
+    font-size: 14px;
+    margin-bottom: 15px;
+}
+
+.specs {
+    list-style-type: none;
+    margin-bottom: 15px;
+}
+
+.specs li {
+    padding: 6px 0;
+    border-bottom: 1px dashed #edf2f7;
+    font-size: 14px;
+}
+
+.highlight-box {
+    background-color: #f7fafc;
+    padding: 12px;
+    border-left: 3px solid #3182ce;
+    font-size: 13.5px;
+    border-radius: 0 6px 6px 0;
+}
+
+mark {
+    background-color: #fefcbf;
+    color: #b7791f;
+    font-weight: bold;
+    padding: 1px 4px;
+}
+
+/* --- Section Tiến độ / Tiến trình --- */
+.trends-section {
+    background-color: #ffffff;
+    padding: 40px 0;
+    margin-top: 40px;
+    border-top: 1px solid #e2e8f0;
+}
+
+.trend-item {
+    margin-bottom: 20px;
+}
+
+.trend-meta {
+    overflow: hidden;
+    margin-bottom: 5px;
+    font-size: 15px;
+}
+
+.trend-meta span { float: left; font-weight: bold; }
+.trend-meta strong { float: right; color: #3182ce; }
+
+progress {
+    width: 100%;
+    height: 12px;
+    border-radius: 6px;
+    display: block;
+    /* Reset style mặc định của trình duyệt */
+    appearance: none;
+    -webkit-appearance: none;
+}
+
+progress::-webkit-progress-bar {
+    background-color: #edf2f7;
+    border-radius: 6px;
+}
+
+progress::-webkit-progress-value {
+    background-color: #3182ce;
+    border-radius: 6px;
+}
+
+/* --- Thanh Chi tiết (Details) --- */
+.more-details {
+    margin-top: 25px;
+}
+
+details {
+    background-color: #f7fafc;
+    padding: 15px;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+}
+
+summary {
+    font-weight: bold;
+    cursor: pointer;
+    color: #2b6cb0;
+    outline: none;
+}
+
+details p {
+    margin-top: 10px;
+    font-size: 14.5px;
+    color: #4a5568;
+}
+
+/* --- Footer (Chân trang) --- */
+.site-footer {
+    background-color: #1a202c;
+    color: #a0aec0;
+    text-align: center;
+    padding: 30px 0;
+    margin-top: 5px;
+    font-size: 14px;
+}
+
+.site-footer strong {
+    color: #ffffff;
+}
+
+.footer-links {
+    margin: 15px 0;
+}
+
+.footer-links a {
+    color: #63b3ed;
+    text-decoration: none;
+    margin: 0 5px;
+}
+
+.footer-links a:hover {
+    text-decoration: underline;
+}
+
+.copyright {
+    font-size: 12px;
+    color: #718096;
+}
